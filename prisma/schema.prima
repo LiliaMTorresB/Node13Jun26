@@ -1,0 +1,42 @@
+//ESQUME PRISMA - TASKAUT
+//Definir tablas: User(Usuarios) y Task(Tareas)
+//Relación: Un usuario puede tener muchas tareas (1:N)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+//Modelos
+//Modelo: Usuario
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  //Relación: Cada usuario tiene muchas tareas
+  tasks     Task[]
+}
+
+
+//Modelo: Tarea
+model Task {
+  id        Int      @id @default(autoincrement())
+  title     String
+  description String
+  completed Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  //Relación: Cada tarea pertenece a un usuario
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade    )
+  
+}
