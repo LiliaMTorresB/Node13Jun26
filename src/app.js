@@ -7,6 +7,10 @@ const morgan = require('morgan');
 //Swagger
 
 const authRoutes = require('./routes/authRoutes');
+const taskRoutes = require('./routes/taskRoutes');
+
+//Middlewares
+
 const errorHandler = require('./middlewares/errorHandler');
 
 const app = express();
@@ -22,6 +26,7 @@ app.use(express.json());
 
 //4. Rutas de la Api
 app.use('/api/auth', authRoutes);
+app.use('/api/task', taskRoutes);
 
 //5. Ruta de prueba
 app.get('/', (req, res) => {
